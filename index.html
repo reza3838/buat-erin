@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Erin ❤️</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s ease;
+        }
+
+        #btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #btn-no {
+            background-color: #757575;
+            color: white;
+            position: absolute;
+        }
+
+        /* Gaya untuk pesan sukses */
+        .hidden {
+            display: none;
+        }
+
+        .success-message h2 {
+            color: #ff4d6d;
+            font-size: 28px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-box">
+        <h1>Hai Erin... 😊</h1>
+        <p>Kamu mau gak jadi orang spesial di hidupku?</p>
+        
+        <div class="btn-container">
+            <button id="btn-yes" onclick="showLove()">Mau! ❤️</button>
+            <button id="btn-no" onmouseover="moveButton()" onclick="moveButton()">Nggak 😜</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="result-box">
+        <div class="success-message">
+            <h2>I Love You, Erin! 💖</h2>
+            <p>Makasih ya udah mau nerima aku... Kamu gak bakal bisa kabur kok! Terperangkap selamanya di hatiku. Hahaha~ 😘</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menggeser tombol "Nggak" secara acak saat didekati
+        function moveButton() {
+            const btnNo = document.getElementById('btn-no');
+            
+            // Menghitung batas area acak agar tombol tidak keluar layar jauh
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 50);
+            
+            // Mengubah posisi tombol menjadi absolut dan memindahkannya
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        // Fungsi ketika tombol "Mau!" diklik
+        function showLove() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('result-box').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
+
